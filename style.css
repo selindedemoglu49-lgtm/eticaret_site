@@ -1,0 +1,96 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f7f2e9;
+}
+
+header {
+  background: #e7dcc6;
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.icons span {
+  margin-left: 15px;
+  cursor: pointer;
+}
+
+#product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 25px;
+}
+
+.product {
+  background: #fff;
+  padding: 12px;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.product img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.product button {
+  margin: 6px;
+}
+
+button {
+  background: #d8c9a9;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.panel {
+  position: fixed;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  padding: 20px;
+  width: 320px;
+  border-radius: 14px;
+  z-index: 200;
+}
+
+.hidden {
+  display: none;
+}
+
+#checkoutSection {
+  background: #ede4d2;
+  padding: 30px;
+  margin: 40px;
+  border-radius: 16px;
+}
+
+#checkoutSection input {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  margin: 10px 0;
+}
+
+/* 🦋 BUTTERFLIES */
+.butterfly {
+  position: fixed;
+  bottom: -50px;
+  font-size: 28px;
+  animation-name: fly;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes fly {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-120vh); }
+}

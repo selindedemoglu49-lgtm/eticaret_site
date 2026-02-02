@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Butterfly Beauty</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>🦋 Butterfly Beauty</h1>
+  <div class="icons">
+    <span id="favCount">❤️ 0</span>
+    <span id="cartBtn">🛒 Cart (<span id="cartCount">0</span>)</span>
+  </div>
+</header>
+
+<main>
+  <section id="product-list"></section>
+</main>
+
+<!-- CART PANEL -->
+<div id="cartPanel" class="panel hidden">
+  <h2>Your Cart</h2>
+  <div id="cartItems"></div>
+  <p>Total: $<span id="totalPrice">0</span></p>
+  <button id="checkoutBtn">Checkout</button>
+  <button onclick="closeCart()">Close</button>
+</div>
+
+<!-- CHECKOUT -->
+<section id="checkoutSection">
+  <h2>Payment Method</h2>
+  <input placeholder="Card Holder Name">
+  <input placeholder="Card Number">
+  <input placeholder="MM / YY">
+  <input placeholder="CVV">
+  <button onclick="completeOrder()">Pay Now</button>
+</section>
+
+<!-- SUCCESS -->
+<div id="success" class="panel hidden">
+  <h2>🎉 Purchase Completed</h2>
+  <p>Thank you for shopping with Butterfly Beauty.</p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
