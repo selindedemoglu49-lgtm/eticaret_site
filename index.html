@@ -10,8 +10,8 @@
 <header>
   <h1>🦋 Butterfly Beauty</h1>
   <div class="icons">
-    <span id="favCount">❤️ 0</span>
-    <span id="cartBtn">🛒 Cart (<span id="cartCount">0</span>)</span>
+    🛒 <span id="cartCount">0</span>
+    ❤️ <span id="favCount">0</span>
   </div>
 </header>
 
@@ -19,29 +19,25 @@
   <section id="product-list"></section>
 </main>
 
-<!-- CART PANEL -->
-<div id="cartPanel" class="panel hidden">
-  <h2>Your Cart</h2>
+<div class="panel">
+  <h2>Cart</h2>
   <div id="cartItems"></div>
-  <p>Total: $<span id="totalPrice">0</span></p>
-  <button id="checkoutBtn">Checkout</button>
-  <button onclick="closeCart()">Close</button>
+  <p><strong>Total: $<span id="cartTotal">0</span></strong></p>
 </div>
 
-<!-- CHECKOUT -->
-<section id="checkoutSection">
-  <h2>Payment Method</h2>
-  <input placeholder="Card Holder Name">
+<div class="panel">
+  <h2>Favorites</h2>
+  <div id="favItems"></div>
+</div>
+
+<div class="payment">
+  <h2>Payment</h2>
   <input placeholder="Card Number">
+  <input placeholder="Name on Card">
   <input placeholder="MM / YY">
   <input placeholder="CVV">
-  <button onclick="completeOrder()">Pay Now</button>
-</section>
-
-<!-- SUCCESS -->
-<div id="success" class="panel hidden">
-  <h2>🎉 Purchase Completed</h2>
-  <p>Thank you for shopping with Butterfly Beauty.</p>
+  <button onclick="pay()">Pay</button>
+  <p id="paymentMessage"></p>
 </div>
 
 <script src="script.js"></script>

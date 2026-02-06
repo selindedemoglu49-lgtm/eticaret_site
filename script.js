@@ -1,100 +1,128 @@
-const products = [
-  {name:"Cream Blush", price:26, img:"allık-1.jpg"},
-  {name:"Cream Blush", price:28, img:"allık-3.jpg"},
-  {name:"Cream Blush", price:30, img:"allık-4.jpg"},
-  {name:"Cream Blush", price:32, img:"allık-5.jpg"},
-
-  {name:"Cleanser", price:18, img:"cleanser-1.jpg"},
-  {name:"Foundation", price:34, img:"fondöten-1.jpg"},
-  {name:"Foundation", price:36, img:"fondöten-2.jpg"},
-
-  {name:"Lipstick", price:22, img:"lipstick-1.jpg"},
-  {name:"Lipstick", price:24, img:"lipstick-2.jpg"},
-
-  {name:"Face Mask", price:16, img:"maske-1.jpg"},
-  {name:"Face Mask", price:18, img:"maske-2.jpg"},
-  {name:"Face Mask", price:20, img:"maske-3.jpg"},
-  {name:"Face Mask", price:22, img:"maske-4.jpg"},
-
-  {name:"Moisturizer", price:26, img:"nemlendirici-1.jpg"},
-  {name:"Moisturizer", price:28, img:"nemlendirici-2.jpg"},
-  {name:"Moisturizer", price:30, img:"nemlendirici-3.jpg"},
-  {name:"Moisturizer", price:32, img:"nemlendirici-4.jpg"},
-  {name:"Moisturizer", price:34, img:"nemlendirici-5.jpg"},
-  {name:"Moisturizer", price:36, img:"nemlendirici-6.jpg"},
-  {name:"Moisturizer", price:38, img:"nemlendirici-7.jpg"},
-
-  {name:"Serum", price:32, img:"serum-1.jpg"},
-  {name:"Serum", price:34, img:"serum-2.jpg"},
-
-  {name:"Toner", price:20, img:"tonik-1.jpg"},
-  {name:"Toner", price:22, img:"tonik-2.jpg"},
-  {name:"Toner", price:24, img:"tonik-3.jpg"},
-  {name:"Toner", price:26, img:"tonik-4.jpg"},
-  {name:"Toner", price:28, img:"tonik-5.jpg"}
+// 👉 TÜM RESİMLER BURADA (SADECE DOSYA ADLARI)
+const imageFiles = [
+  "allık-1.jpg",
+  "allık-3.jpg",
+  "allık-4.jpg",
+  "allık-5.jpg",
+  "cleanser-1.jpg",
+  "fırçalar-1.jpg",
+  "fondöten-1.jpg",
+  "fondöten-2.jpg",
+  "lipstick-1.jpg",
+  "lipstick-2.jpg",
+  "maske-1.jpg",
+  "maske-2.jpg",
+  "maske-3.jpg",
+  "maske-4.jpg",
+  "nemlendirici-1.jpg",
+  "nemlendirici-2.jpg",
+  "nemlendirici-3.jpg",
+  "nemlendirici-4.jpg",
+  "nemlendirici-5.jpg",
+  "nemlendirici-6.jpg",
+  "nemlendirici-7.jpg",
+  "serum-1.jpg",
+  "serum-2.jpg",
+  "tonik-1.jpg",
+  "tonik-2.jpg",
+  "tonik-3.jpg",
+  "tonik-4.jpg",
+  "tonik-5.jpg",
 ];
 
-const list = document.getElementById("product-list");
-let cart = [];
-let fav = 0;
+// PRODUCTS
+const products = imageFiles.map((img, i) => ({
+  id: i + 1,
+  name: img.replace(".jpg", ""),
+  price: 20 + (i % 5) * 5,
+  image: "images/" + img
+}));
 
-products.forEach((p, i) => {
-  list.innerHTML += `
+let cart = [];
+let favorites = [];
+
+// RENDER PRODUCTS
+const productList = document.getElementById("product-list");
+
+products.forEach(p => {
+  productList.innerHTML += `
     <div class="product">
-      <img src="images/${p.img}">
-      <h3>${p.name}</h3>
+      <img src="${p.image}">
+      <h4>${p.name}</h4>
       <p>$${p.price}</p>
-      <button onclick="addToCart(${i})">Add to Cart</button>
-      <button onclick="addFav()">❤️</button>
+      <button onclick='addToCart(${JSON.stringify(p)})'>Add to Cart</button>
+      <button onclick='addToFav(${JSON.stringify(p)})'>❤️</button>
     </div>
   `;
 });
 
-function addToCart(i) {
-  cart.push(products[i]);
-  document.getElementById("cartCount").innerText = cart.length;
-}
-
-function addFav() {
-  fav++;
-  document.getElementById("favCount").innerText = "❤️ " + fav;
-}
-
-document.getElementById("cartBtn").onclick = () => {
-  document.getElementById("cartPanel").classList.remove("hidden");
+// CART
+function addToCart(p) {
+  cart.push(p);
   renderCart();
-};
+}
 
-function closeCart() {
-  document.getElementById("cartPanel").classList.add("hidden");
+function removeFromCart(i) {
+  cart.splice(i, 1);
+  renderCart();
 }
 
 function renderCart() {
+  const items = document.getElementById("cartItems");
+  const totalEl = document.getElementById("cartTotal");
+  items.innerHTML = "";
   let total = 0;
-  let html = "";
-  cart.forEach(p => {
-    html += `<p>${p.name} - $${p.price}</p>`;
+
+  cart.forEach((p, i) => {
     total += p.price;
+    items.innerHTML += `
+      <div>${p.name} - $${p.price}
+      <button onclick="removeFromCart(${i})">❌</button></div>
+    `;
   });
-  document.getElementById("cartItems").innerHTML = html;
-  document.getElementById("totalPrice").innerText = total;
+
+  totalEl.innerText = total;
+  document.getElementById("cartCount").innerText = cart.length;
 }
 
-document.getElementById("checkoutBtn").onclick = () => {
-  document.getElementById("cartPanel").classList.add("hidden");
-  document.getElementById("checkoutSection").scrollIntoView({behavior:"smooth"});
-};
-
-function completeOrder() {
-  document.getElementById("success").classList.remove("hidden");
+// FAVORITES
+function addToFav(p) {
+  if (!favorites.find(f => f.id === p.id)) {
+    favorites.push(p);
+    renderFav();
+  }
 }
 
-/* 🦋 MANY BUTTERFLIES */
+function removeFromFav(i) {
+  favorites.splice(i, 1);
+  renderFav();
+}
+
+function renderFav() {
+  const fav = document.getElementById("favItems");
+  fav.innerHTML = "";
+
+  favorites.forEach((p, i) => {
+    fav.innerHTML += `
+      <div>${p.name}
+      <button onclick="removeFromFav(${i})">❌</button></div>
+    `;
+  });
+
+  document.getElementById("favCount").innerText = favorites.length;
+}
+
+// PAYMENT
+function pay() {
+  document.getElementById("paymentMessage").innerText = "✅ Payment Successful";
+}
+
+// 🦋 BUTTERFLIES
 for (let i = 0; i < 15; i++) {
   const b = document.createElement("div");
   b.className = "butterfly";
   b.innerText = "🦋";
-  b.style.left = Math.random() * 100 + "%";
+  b.style.left = Math.random() * 100 + "vw";
   b.style.animationDuration = (6 + Math.random() * 8) + "s";
   document.body.appendChild(b);
 }
